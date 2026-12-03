@@ -4,20 +4,15 @@
 
 ---
 
-## 1. Kart Kurulumu (Arduino IDE)
+## 1. Kart Kurulumu (Arduino IDE — Tek URL, MiniCore Gerekmez)
 
-Raphael v1, **ATmega328PB** mikrodenetleyicisi kullandığı için **MiniCore** çekirdeğine ihtiyaç duyar.
-
-1. Arduino IDE'de **Tercihler (Preferences)** penceresini açın.
-2. **Ek Devre Kartları Yöneticisi URL'leri** bölümüne aşağıdaki iki bağlantıyı alt alta ekleyin:
+1. Arduino IDE'de **Tercihler (Preferences)** penceresini açın (`Cmd + ,` / `Ctrl + ,`).
+2. **Ek Devre Kartları Yöneticisi URL'leri** bölümüne aşağıdaki adresi yapıştırın:
    ```text
-   https://mcudude.github.io/MiniCore/package_MCUdude_MiniCore_index.json
-   https://robiduck.github.io/raphael-board/package_raphael_index.json
+   https://robiduck.github.io/robiduck-boards/package_robiduck_index.json
    ```
-3. **Kart Yöneticisi (Boards Manager)** üzerinden sırayla:
-   - Önce **MiniCore** paketini kurun.
-   - Ardından **Raphael AVR Boards** paketini kurun.
-4. **Araçlar → Kart → Raphael AVR Boards → Raphael v1** seçeneğini seçin.
+3. **Kart Yöneticisi (Boards Manager)** üzerinden **`Robiduck`** aratın ve **Robiduck AVR Boards** paketini **Kur (Install)** butonuna basarak yükleyin.
+4. **Araçlar → Kart → Robiduck AVR Boards → Raphael v1** seçeneğini seçin.
 
 ---
 
