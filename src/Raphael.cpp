@@ -1,32 +1,42 @@
 #include "Raphael.h"
 
 Raphael::Raphael() {
-  // Nesne yaratıldığında boş kalabilir
 }
 
 void Raphael::begin() {
   pinMode(_led, OUTPUT);
   pinMode(_buzzer, OUTPUT);
   pinMode(_buton, INPUT_PULLUP);
-  
+
   pinMode(_m1_ina, OUTPUT);
   pinMode(_m1_inb, OUTPUT);
   pinMode(_m2_ina, OUTPUT);
   pinMode(_m2_inb, OUTPUT);
-  
+
   pinMode(_sw1, INPUT_PULLUP);
   pinMode(_sw2, INPUT_PULLUP);
   pinMode(_sw4, INPUT_PULLUP);
   pinMode(_sw8, INPUT_PULLUP);
-  
-  dur(); // Başlangıçta robot fırlamasın diye motorları kitler
+
+  // Sensör giriş pinleri
+  pinMode(SENS1, INPUT);
+  pinMode(SENS2, INPUT);
+  pinMode(SENS3, INPUT);
+  pinMode(SENS4, INPUT);
+  pinMode(SENS5, INPUT);
+  pinMode(SENS6, INPUT);
+  pinMode(SENS7, INPUT);
+  pinMode(ZEMIN, INPUT);
+  pinMode(NPN1, INPUT);
+  pinMode(NPN2, INPUT);
+
+  dur(); // Başlangıçta motorları güvenli konumda tut
 }
 
 // ==========================================
-// MOTOR KONTROL SİSTEMİ
+// MOTOR KONTROL SİSTEMİ (VNH7100BASTR)
 // ==========================================
 void Raphael::motorSur(uint8_t pinA, uint8_t pinB, int hiz) {
-  // Hız sınırlandırması (-255 ile 255 arası koruma)
   if (hiz > 255) hiz = 255;
   if (hiz < -255) hiz = -255;
 
@@ -35,7 +45,7 @@ void Raphael::motorSur(uint8_t pinA, uint8_t pinB, int hiz) {
     digitalWrite(pinB, LOW);
   } else {
     digitalWrite(pinA, LOW);
-    analogWrite(pinB, abs(hiz));
+    analogWrite(pinB, -hiz);
   }
 }
 
@@ -44,38 +54,46 @@ void Raphael::setMotor(int solHiz, int sagHiz) {
   motorSur(_m2_ina, _m2_inb, sagHiz);
 }
 
-void Raphael::ileri(uint8_t hiz) { setMotor(hiz, hiz); }
-void Raphael::geri(uint8_t hiz) { setMotor(-hiz, -hiz); }
+void Raphael::ileri(uint8_t hiz)   { setMotor(hiz, hiz); }
+void Raphael::geri(uint8_t hiz)    { setMotor(-hiz, -hiz); }
 void Raphael::solaDon(uint8_t hiz) { setMotor(-hiz, hiz); }
 void Raphael::sagaDon(uint8_t hiz) { setMotor(hiz, -hiz); }
 
 void Raphael::dur() {
-  digitalWrite(_m1_ina, LOW); digitalWrite(_m1_inb, LOW);
-  digitalWrite(_m2_ina, LOW); digitalWrite(_m2_inb, LOW);
+  digitalWrite(_m1_ina, LOW);
+  digitalWrite(_m1_inb, LOW);
+  digitalWrite(_m2_ina, LOW);
+  digitalWrite(_m2_inb, LOW);
 }
 
 void Raphael::fren() {
-  digitalWrite(_m1_ina, HIGH); digitalWrite(_m1_inb, HIGH);
-  digitalWrite(_m2_ina, HIGH); digitalWrite(_m2_inb, HIGH);
+  digitalWrite(_m1_ina, HIGH);
+  digitalWrite(_m1_inb, HIGH);
+  digitalWrite(_m2_ina, HIGH);
+  digitalWrite(_m2_inb, HIGH);
 }
 
 // ==========================================
 // ARAYÜZ VE SENSÖRLER
 // ==========================================
-void Raphael::ledYak() { digitalWrite(_led, HIGH); }
+void Raphael::ledYak()    { digitalWrite(_led, HIGH); }
 void Raphael::ledSondur() { digitalWrite(_led, LOW); }
 
 void Raphael::buzzerCal(uint16_t frekans, uint16_t sure) {
   tone(_buzzer, frekans, sure);
 }
 
+void Raphael::buzzerSustur() {
+  noTone(_buzzer);
+}
+
 bool Raphael::butonBasildiMi() {
-  return digitalRead(_buton) == LOW; 
+  return digitalRead(_buton) == LOW;
 }
 
 float Raphael::bataryaVoltaj() {
   int lipoHam = analogRead(_lipo);
-  return (lipoHam * 5.0 / 1023.0) * (14.7 / 4.7);
+  return (lipoHam * 5.0f / 1023.0f) * (14.7f / 4.7f);
 }
 
 uint8_t Raphael::taktikOku() {
@@ -88,7 +106,6 @@ uint8_t Raphael::taktikOku() {
 }
 
 bool Raphael::dijitalSensorOku(uint8_t pin) {
-  pinMode(pin, INPUT);
   return digitalRead(pin);
 }
 
